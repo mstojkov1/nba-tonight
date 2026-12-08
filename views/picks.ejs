@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+  <h1>My Picks</h1>
+  <form action="/picks" method="GET" class="date-form picks-search">
+    <label for="picks-user">Name</label>
+    <input type="text" id="picks-user" name="user" value="<%= user %>" maxlength="30">
+    <button type="submit" class="btn">Find picks</button>
+    <% if (user) { %>
+      <a href="/picks">Show all picks</a>
+      <% } %>
+  </form>
+
+  <% if (picks.length===0) { %>
+    <% if (user) { %>
+      <p class="muted">No picks found for <%= user %>. Check the name you used when you locked in your pick.</p>
+      <% } else { %>
+        <p class="muted">No picks yet. <a href="/">Find an upcoming game</a> to make a pick.</p>
+        <% } %>
+          <% } else { %>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Matchup</th>
+                  <th scope="col">Pick</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% picks.forEach((pick)=> { %>
+                  <tr>
+                    <td>
+                      <%= pick.gameDate %>
+                    </td>
+                    <td>
+                      <%= pick.visitorTeam %> at <%= pick.homeTeam %>
+                    </td>
+                    <td>
+                      <%= pick.pickedTeam %>
+                        <% if (!user) { %>
+                          <div class="muted">Picked by <%= pick.username %>
+                          </div>
+                          <% } %>
+                            <% if (pick.note) { %>
+                              <div class="muted">
+                                <%= pick.note %>
+                              </div>
+                              <% } %>
+                    </td>
+                    <td>
+                      <span class="badge badge-<%= pick.result %>">
+                        <%= pick.result %>
+                      </span>
+                      <% if (pick.finalScore) { %>
+                        <div class="muted">
+                          <%= pick.finalScore %>
+                        </div>
+                        <% } %>
+                    </td>
+                  </tr>
+                  <% }) %>
+              </tbody>
+            </table>
+            <% } %>
+
+              <%- include('partials/footer') %>
