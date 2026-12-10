@@ -4,74 +4,84 @@
   <form action="/picks" method="GET" class="date-form picks-search">
     <label for="picks-user">Name</label>
     <input type="text" id="picks-user" name="user" value="<%= user %>" maxlength="30">
+    <label for="picks-result">Result</label>
+    <select id="picks-result" name="result">
+      <option value="" <%=result==='' ? 'selected' : '' %>>All</option>
+      <option value="pending" <%=result==='pending' ? 'selected' : '' %>>Pending</option>
+      <option value="correct" <%=result==='correct' ? 'selected' : '' %>>Correct</option>
+      <option value="incorrect" <%=result==='incorrect' ? 'selected' : '' %>>Incorrect</option>
+    </select>
     <button type="submit" class="btn">Find picks</button>
-    <% if (user) { %>
+    <% if (user || result) { %>
       <a href="/picks">Show all picks</a>
       <% } %>
   </form>
 
-  <% if (picks.length===0) { %>
-    <% if (user) { %>
-      <p class="muted">No picks found for <%= user %>. Check the name you used when you locked in your pick.</p>
-      <% } else { %>
-        <p class="muted">No picks yet. <a href="/">Find an upcoming game</a> to make a pick.</p>
-        <% } %>
-          <% } else { %>
-            <% if (record) { %>
-              <p>
-                <strong>Prediction record</strong><br>
-                <%= record.correct %> correct · <%= record.incorrect %> incorrect · <%= record.pending %> pending ·
-                      <% if (record.accuracy===null) { %>
-                        No completed picks yet
-                        <% } else { %>
-                          <%= record.accuracy %>% accuracy
-                            <% } %>
-              </p>
+  <% if (record) { %>
+    <p>
+      <strong>Prediction record</strong><br>
+      <%= record.correct %> correct · <%= record.incorrect %> incorrect · <%= record.pending %> pending ·
+            <% if (record.accuracy===null) { %>
+              No completed picks yet
+              <% } else { %>
+                <%= record.accuracy %>% accuracy
+                  <% } %>
+    </p>
+    <% } %>
+
+      <% if (picks.length===0) { %>
+        <% if (result) { %>
+          <p class="muted">No <%= result %> picks found. Choose All to see every result.</p>
+          <% } else if (user) { %>
+            <p class="muted">No picks found for <%= user %>. Check the name you used when you locked in your pick.</p>
+            <% } else { %>
+              <p class="muted">No picks yet. <a href="/">Find an upcoming game</a> to make a pick.</p>
               <% } %>
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Date</th>
-                      <th scope="col">Matchup</th>
-                      <th scope="col">Pick</th>
-                      <th scope="col">Result</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <% picks.forEach((pick)=> { %>
+                <% } else { %>
+                  <table>
+                    <thead>
                       <tr>
-                        <td>
-                          <%= pick.gameDate %>
-                        </td>
-                        <td>
-                          <%= pick.visitorTeam %> at <%= pick.homeTeam %>
-                        </td>
-                        <td>
-                          <%= pick.pickedTeam %>
-                            <% if (!user) { %>
-                              <div class="muted">Picked by <%= pick.username %>
+                        <th scope="col">Date</th>
+                        <th scope="col">Matchup</th>
+                        <th scope="col">Pick</th>
+                        <th scope="col">Result</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% picks.forEach((pick)=> { %>
+                        <tr>
+                          <td>
+                            <%= pick.gameDate %>
+                          </td>
+                          <td>
+                            <%= pick.visitorTeam %> at <%= pick.homeTeam %>
+                          </td>
+                          <td>
+                            <%= pick.pickedTeam %>
+                              <% if (!user) { %>
+                                <div class="muted">Picked by <%= pick.username %>
+                                </div>
+                                <% } %>
+                                  <% if (pick.note) { %>
+                                    <div class="muted">
+                                      <%= pick.note %>
+                                    </div>
+                                    <% } %>
+                          </td>
+                          <td>
+                            <span class="badge badge-<%= pick.result %>">
+                              <%= pick.result %>
+                            </span>
+                            <% if (pick.finalScore) { %>
+                              <div class="muted">
+                                <%= pick.finalScore %>
                               </div>
                               <% } %>
-                                <% if (pick.note) { %>
-                                  <div class="muted">
-                                    <%= pick.note %>
-                                  </div>
-                                  <% } %>
-                        </td>
-                        <td>
-                          <span class="badge badge-<%= pick.result %>">
-                            <%= pick.result %>
-                          </span>
-                          <% if (pick.finalScore) { %>
-                            <div class="muted">
-                              <%= pick.finalScore %>
-                            </div>
-                            <% } %>
-                        </td>
-                      </tr>
-                      <% }) %>
-                  </tbody>
-                </table>
-                <% } %>
+                          </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                  </table>
+                  <% } %>
 
-                  <%- include('partials/footer') %>
+                    <%- include('partials/footer') %>

@@ -12,6 +12,8 @@ function backToGames(res, date, message) {
 router.get('/', async (req, res, next) => {
   try {
     const user = (req.query.user || '').trim().toLowerCase();
+    const results = ['pending', 'correct', 'incorrect'];
+    const result = results.includes(req.query.result) ? req.query.result : '';
     const filter = user ? { username: user } : {};
 
     await gradePending(filter);
@@ -30,7 +32,8 @@ router.get('/', async (req, res, next) => {
       }
     }
 
-    res.render('picks', { title: 'My Picks', picks, user, record });
+    const visiblePicks = result ? picks.filter((pick) => pick.result === result) : picks;
+    res.render('picks', { title: 'My Picks', picks: visiblePicks, user, record, result });
   } catch (err) {
     next(err);
   }
