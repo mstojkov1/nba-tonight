@@ -17,7 +17,20 @@ router.get('/', async (req, res, next) => {
     await gradePending(filter);
     const picks = await Pick.find(filter).sort({ gameDate: -1, createdAt: -1 }).lean();
 
-    res.render('picks', { title: 'My Picks', picks, user });
+    let record = null;
+    if (user && picks.length > 0) {
+      record = { correct: 0, incorrect: 0, pending: 0, accuracy: null };
+      picks.forEach((pick) => {
+        record[pick.result]++;
+      });
+
+      const completed = record.correct + record.incorrect;
+      if (completed > 0) {
+        record.accuracy = ((record.correct / completed) * 100).toFixed(0);
+      }
+    }
+
+    res.render('picks', { title: 'My Picks', picks, user, record });
   } catch (err) {
     next(err);
   }
