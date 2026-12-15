@@ -1,7 +1,7 @@
-Submitted by: Rose Smith (superterp)
-Group Members: Rose Smith (superterp), Peter Santos (pmegaterp)
-App Description: Allow users to find images, songs of an author, and store/retrieve the results.
-YouTube Video Link: https://www.youtube.com/MyAmazingAPP
-APIs: VideoApp (http:notrealvideoapp.what), SoundApp (http:notreadlsoundapp.what)
-Contact Email:  superterp@notreal.address.what
-Deployed App Link: https://notreal.what.terpNel/myApp
+Submitted by: Rushil Patel (rushilp)
+Group Members: Rushil Patel (rushilp), Milenko Stojkovic (mstojkov)
+App Description: NBA Tonight is an app which pulls the NBA matchups on a given date. Users can then predict the winners by locking in picks. They can then track their accuracy across picks.
+YouTube Video Link: https://youtu.be/SxRmujH3ATw
+APIs: BALLDONTLIE NBA API (https://docs.balldontlie.io/#nba-api)
+Contact Email:  rushilp@terpmail.umd.edu
+Deployed App Link: https://nba-tonight.onrender.com/
