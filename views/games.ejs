@@ -18,7 +18,7 @@
 <div class="grid">
   <% games.forEach((g) => { const c = counts[g.id] || { home: 0, visitor: 0 }; %>
     <article class="card">
-      <p class="status status-<%= g.state %>"><%= g.label %></p>
+      <p><%= g.label %></p>
 
       <div class="matchup">
         <div class="team">

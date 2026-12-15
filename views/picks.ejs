@@ -1,7 +1,7 @@
 <%- include('partials/header') %>
 
   <h1>My Picks</h1>
-  <form action="/picks" method="GET" class="date-form picks-search">
+  <form action="/picks" method="GET" class="date-form">
     <label for="picks-user">Name</label>
     <input type="text" id="picks-user" name="user" value="<%= user %>" maxlength="30">
     <label for="picks-result">Result</label>
@@ -69,9 +69,7 @@
                                     <% } %>
                           </td>
                           <td>
-                            <span class="badge badge-<%= pick.result %>">
-                              <%= pick.result %>
-                            </span>
+                            <%= pick.result %>
                             <% if (pick.finalScore) { %>
                               <div class="muted">
                                 <%= pick.finalScore %>
